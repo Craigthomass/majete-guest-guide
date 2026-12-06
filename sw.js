@@ -1,5 +1,5 @@
 // Caches the entire Majete Guest Guide (including photos) so it works with zero signal.
-const VERSION = "majete-guide-2026-12-06-v3";
+const VERSION = "majete-guide-2026-12-06-v4";
 const FILES = [
   "./",
   "index.html",
