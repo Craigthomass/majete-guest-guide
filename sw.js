@@ -1,4 +1,4 @@
-const VERSION = "majete-guide-2026-12-07-v8";
+const VERSION = "majete-guide-2026-12-07-v9";
 const FILES = [
   "./",
   "index.html",
