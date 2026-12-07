@@ -1,13 +1,19 @@
 {
+  "id": "./",
   "name": "Majete Wildlife Reserve",
   "short_name": "Majete",
-  "description": "Offline map, mammal and bird checklists, activities, rules and visitor guide for Majete Wildlife Reserve.",
+  "description": "Map, mammal and bird checklists, routes, rules and contacts for Majete Wildlife Reserve.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F3F1EA",
-  "theme_color": "#2F4A2A",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "prefer_related_applications": false,
+  "categories": [
+    "travel",
+    "navigation"
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -27,11 +33,5 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ],
-  "id": "./",
-  "prefer_related_applications": false,
-  "categories": [
-    "travel",
-    "navigation"
   ]
 }

@@ -1,13 +1,9 @@
-// Caches the entire Majete Guest Guide (including photos) so it works with zero signal.
-const VERSION = "majete-guide-2026-12-06-v4";
+const VERSION = "majete-guide-2026-12-07-v5";
 const FILES = [
   "./",
   "index.html",
   "leaflet.js",
   "manifest.webmanifest",
-  "fonts/atkinson-400.woff2",
-  "fonts/atkinson-700.woff2",
-  "fonts/bricolage-700.woff2",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/icon-maskable-512.png",
@@ -20,6 +16,9 @@ const FILES = [
   "img/act-selfdrive.webp",
   "img/act-walk.webp",
   "img/hero-visit.webp",
+  "img/logo-ap.png",
+  "img/logo-dnpw.png",
+  "img/logo-majete.png",
   "img/sp-buffalo.webp",
   "img/sp-cheetah.webp",
   "img/sp-eland.webp",
