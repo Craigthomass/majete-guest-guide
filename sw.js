@@ -1,4 +1,4 @@
-const VERSION = "majete-guide-2026-12-07-v7";
+const VERSION = "majete-guide-2026-12-07-v8";
 const FILES = [
   "./",
   "index.html",
@@ -46,8 +46,17 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  const isNav = req.mode === "navigate" || req.url.endsWith("/") || req.url.endsWith("index.html");
   e.respondWith(caches.open(VERSION).then(async cache => {
-    const key = req.mode === "navigate" ? "index.html" : req;
+    const key = isNav ? "index.html" : req;
+    if (isNav) {
+      try {
+        const fresh = await fetch(req, {cache: "no-cache"});
+        if (fresh && fresh.ok) { cache.put(key, fresh.clone()); return fresh; }
+      } catch (err) {}
+      const saved = await cache.match(key, {ignoreSearch: true});
+      return saved || new Response("Offline", {status: 503});
+    }
     const saved = await cache.match(key, {ignoreSearch: true});
     const fresh = fetch(req).then(res => { if (res.ok) cache.put(key, res.clone()); return res; }).catch(() => null);
     if (saved) { e.waitUntil(fresh); return saved; }

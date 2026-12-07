@@ -508,8 +508,7 @@ header.top, nav.tabs, .map-tools, .fab, .loop-drawer, .chip, .chk-box, .sheet, .
       </div>
 
       <div class="legend" id="legend">
-        <div class="lg-row"><i class="lg-road"></i>2WD road</div>
-        <div class="lg-row"><i class="lg-road4"></i>4WD track</div>
+        <div class="lg-row"><i class="lg-road"></i>Reserve road</div>
         <div class="lg-row"><i class="lg-river"></i>River</div>
         <div class="lg-row"><i class="lg-contour"></i>100 m contour</div>
         <div class="lg-row"><i class="lg-wh"></i>Waterhole</div>
@@ -1136,22 +1135,18 @@ const roadLayersByName = {};
 const roadLabelGroup = L.layerGroup();
 
 L.geoJSON(GEO.roads, {
-  style: f => {
-    const is2wd = (f.properties.zone || "").includes("2wd");
-    return {color:"#F8F8F4", weight:is2wd ? 4.2 : 3.1, opacity:0.88, lineCap:"round", lineJoin:"round"};
-  },
+  style: {color:"#F8F8F4", weight:3.6, opacity:0.9, lineCap:"round", lineJoin:"round"},
   interactive: false
 }).addTo(map);
 
 L.geoJSON(GEO.roads, {
   style: f => {
     totalRoadKm += Number(f.properties.km || 0);
-    const is2wd = (f.properties.zone || "").includes("2wd");
     return {
-      color: is2wd ? "#222220" : "#595952",
-      weight: is2wd ? 2.0 : 1.3,
+      color: "#262624",
+      weight: 1.75,
       dashArray: null,
-      opacity: is2wd ? 0.94 : 0.86,
+      opacity: 0.92,
       lineCap: "round", lineJoin: "round"
     };
   },
