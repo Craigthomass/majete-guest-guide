@@ -416,13 +416,82 @@ details.sp summary::-webkit-details-marker{display:none}
   background:var(--ink);color:#FFFFFF;padding:8px 15px;border-radius:3px;font-size:.83rem;
   white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;
 }
+
+/* Dark mode: follows phone setting automatically, or manual toggle via data-theme */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141613; --paper:#1D201B; --ink:#ECEBE6; --muted:#A2A49B; --rule:#2C3028;
+    --ap-green:#7EB088; --majete:#BAC46D; --warn:#E39B73; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141613; --paper:#1D201B; --ink:#ECEBE6; --muted:#A2A49B; --rule:#2C3028;
+  --ap-green:#7EB088; --majete:#BAC46D; --warn:#E39B73; color-scheme:dark;
+}
+.hdr-logo-dark{display:none}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .hdr-logo-light{display:none}
+  :root:not([data-theme="light"]) .hdr-logo-dark{display:block}
+}
+:root[data-theme="dark"] .hdr-logo-light{display:none}
+:root[data-theme="dark"] .hdr-logo-dark{display:block}
+:root[data-theme="light"] .hdr-logo-light{display:block}
+:root[data-theme="light"] .hdr-logo-dark{display:none}
+
+.hdr-right{display:flex;align-items:center;gap:8px}
+.theme-btn{
+  width:34px;height:34px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);
+  border-radius:3px;display:grid;place-items:center;cursor:pointer;padding:0;
+}
+.theme-btn:hover{border-color:var(--ap-green);color:var(--ap-green)}
+.theme-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Ensure surfaces respect theme tokens */
+header.top, nav.tabs, .map-tools, .fab, .loop-drawer, .chip, .chk-box, .sheet, .sheet-foot,
+.field input[type="number"], .field input[type="search"], .field textarea, .btn.sec, .hdr-action{
+  background:var(--bg);color:var(--ink);
+}
+.legend, .gps-bar{background:color-mix(in srgb, var(--bg) 94%, transparent);color:var(--ink)}
+.leaflet-bar a, .leaflet-popup-content-wrapper, .leaflet-popup-tip{background:var(--bg)!important;color:var(--ink)!important}
+.leaflet-control-scale-line{background:color-mix(in srgb, var(--bg) 88%, transparent)!important;border-color:var(--ink)!important;color:var(--ink)!important}
+.btn{background:var(--ap-green);border-color:var(--ap-green);color:#111510}
+:root[data-theme="light"] .btn{color:#FFFFFF}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .btn{color:#FFFFFF}}
+.report-btn{background:var(--ap-green);color:#111510}
+:root[data-theme="light"] .report-btn{color:#FFFFFF}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .report-btn{color:#FFFFFF}}
+.fab[aria-pressed="true"]{background:var(--ap-green);color:#111510}
+:root[data-theme="light"] .fab[aria-pressed="true"]{color:#FFFFFF}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .fab[aria-pressed="true"]{color:#FFFFFF}}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chk-box[aria-checked="true"]{background:var(--ap-green);border-color:var(--ap-green);color:#111510}
+:root[data-theme="light"] .chk-box[aria-checked="true"]{color:#FFFFFF}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .chk-box[aria-checked="true"]{color:#FFFFFF}}
+
+/* Dark mode map readability: calm low-glare bush map for night drives */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) #map{background:#181B17}
+  :root:not([data-theme="light"]) .leaflet-map-pane{filter:brightness(.82) contrast(1.04) saturate(.88)}
+  :root:not([data-theme="light"]) .cobrand{padding:16px 14px;border-radius:3px}
+}
+:root[data-theme="dark"] #map{background:#181B17}
+:root[data-theme="dark"] .leaflet-map-pane{filter:brightness(.82) contrast(1.04) saturate(.88)}
+:root[data-theme="dark"] .cobrand{padding:16px 14px;border-radius:3px}
+:root[data-theme="light"] .leaflet-map-pane{filter:none}
+
 </style>
 </head>
 <body>
 <div class="app">
   <header class="top">
-    <img class="hdr-logo" src="img/logo-majete.png" alt="Majete Wildlife Reserve, Malawi">
-    <button type="button" class="hdr-action" id="btn-hdr-install" hidden>Install</button>
+    <img class="hdr-logo hdr-logo-light" src="img/logo-majete.png" alt="Majete Wildlife Reserve, Malawi">
+    <img class="hdr-logo hdr-logo-dark" src="img/logo-majete-white.png" alt="Majete Wildlife Reserve, Malawi">
+    <div class="hdr-right">
+      <button type="button" class="theme-btn" id="btn-theme" title="Switch light or dark mode" aria-label="Switch light or dark mode">
+        <svg id="theme-ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="hdr-action" id="btn-hdr-install" hidden>Install</button>
+    </div>
   </header>
 
   <main>
@@ -887,13 +956,6 @@ const ACTIVITIES = [
     img: "img/act-gamedrive.webp",
     alt: "Visitors watching a lion beside a road in Majete",
     desc: "Open-vehicle drives with a reserve or lodge guide. Afternoon drives run into the evening with spotlights for nocturnal wildlife."
-  },
-  {
-    title: "Boat trips",
-    meta: "Morning or late afternoon · Book at lodges or Reception",
-    img: "img/act-boat.webp",
-    alt: "Still water in Majete Wildlife Reserve",
-    desc: "Shire River and Kapichira Dam trips for hippo, Nile crocodile, waterbirds and elephants drinking along the banks."
   },
   {
     title: "Guided walks",
@@ -1918,6 +1980,34 @@ document.getElementById("btn-visit-install").addEventListener("click", triggerIn
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; renderInstallUI(); });
 window.addEventListener("appinstalled", () => { deferredPrompt = null; renderInstallUI(); toast("Installed"); });
 renderInstallUI();
+
+/* ---------- Theme (follows system automatically + manual toggle) ---------- */
+const K_THEME = "majete_guest_theme_v1";
+const SVG_MOON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+const SVG_SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+function isDarkActive(){
+  const attr = document.documentElement.getAttribute("data-theme");
+  if (attr === "dark") return true;
+  if (attr === "light") return false;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+function applyTheme(pref){
+  if (pref === "dark" || pref === "light") document.documentElement.setAttribute("data-theme", pref);
+  else document.documentElement.removeAttribute("data-theme");
+  const dark = isDarkActive();
+  document.getElementById("theme-ico").innerHTML = dark ? SVG_SUN : SVG_MOON;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", dark ? "#141613" : "#FFFFFF");
+}
+applyTheme(localStorage.getItem(K_THEME));
+document.getElementById("btn-theme").addEventListener("click", () => {
+  const next = isDarkActive() ? "light" : "dark";
+  try { localStorage.setItem(K_THEME, next); } catch(e) {}
+  applyTheme(next);
+});
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+  if (!localStorage.getItem(K_THEME)) applyTheme(null);
+});
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});

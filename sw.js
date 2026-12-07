@@ -1,4 +1,4 @@
-const VERSION = "majete-guide-2026-12-07-v6";
+const VERSION = "majete-guide-2026-12-07-v7";
 const FILES = [
   "./",
   "index.html",
@@ -8,7 +8,6 @@ const FILES = [
   "icons/icon-512.png",
   "icons/icon-maskable-512.png",
   "icons/apple-touch-icon.png",
-  "img/act-boat.webp",
   "img/act-community.webp",
   "img/act-gamedrive.webp",
   "img/act-hide.webp",
@@ -18,6 +17,7 @@ const FILES = [
   "img/hero-visit.webp",
   "img/logo-ap.png",
   "img/logo-dnpw.png",
+  "img/logo-majete-white.png",
   "img/logo-majete.png",
   "img/sp-buffalo.webp",
   "img/sp-cheetah.webp",
